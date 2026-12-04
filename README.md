@@ -1,5 +1,3 @@
-# PAT-Basic-Level-Practice
-PAT 乙级（Basic Level）刷题记录：C 语言实现，含思路与复杂度分析
 # PAT (Basic Level) Practice
 
 浙江大学 PAT 乙级刷题记录，全部用 **C** 实现，每题附思路、复杂度与易错点。
