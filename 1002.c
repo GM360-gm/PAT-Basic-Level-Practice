@@ -1,38 +1,41 @@
 #include <stdio.h>
 
-char* f(int x) {
-    switch(x) {
-        case 0 : return "ling\0";
-        case 1 : return "yi\0";
-        case 2 : return "er\0";
-        case 3 : return "san\0";
-        case 4 : return "si\0";
-        case 5 : return "wu\0";
-        case 6 : return "liu\0";
-        case 7 : return "qi\0";
-        case 8 : return "ba\0";
-        case 9 : return "jiu\0";
-        default : return "###\0";
-    }
-}
+enum V{
+    ling,yi,er,san,si,wu,liu,qi,ba,jiu
+};
+
 
 int main(void)
 {
-    char a[101];
-    if (scanf("%100s", a) != 1) return 1;
+    char n[100];    //n用字符串存，int可能会溢出
+    if (scanf("%100s", n) != 1) return 1;    //%100s限制读取宽度
+
     int sum = 0;
-    for (int i = 0; a[i]; i++) sum += a[i] - '0';
-    int cnt = 0, b[100];
-    for (int j = 0; sum; j++) {
-        b[j] = sum % 10;
-        cnt++;
-        sum /= 10;
+    for (int i = 0; n[i]; i++) {    //注：n[i] = '0'并不会终止循环
+        sum += n[i] - '0';
     }
-    int l = 1;
-    for (int k = cnt - 1; k >= 0; k--) {
-        if (!l) putchar(' ');
-        printf("%s", f(b[k]));
-        l = 0;
+
+    char c[10];
+    snprintf(c, sizeof(c), "%d", sum);    //写入字符串
+    int f = 1;
+    char* p[] = {"ling","yi","er","san","si","wu","liu","qi","ba","jiu"};
+    for (int j = 0; c[j]; j++) {
+        if (!f) putchar(' ');
+        printf("%s", p[c[j] - '0']);    //通过枚举enum来解决
+        /*switch(c[j]) {    //通过switch来解决
+            case '0' : printf("ling"); break;
+            case '1' : printf("yi"); break;
+            case '2' : printf("er"); break;
+            case '3' : printf("san"); break;
+            case '4' : printf("si"); break;
+            case '5' : printf("wu"); break;
+            case '6' : printf("liu"); break;
+            case '7' : printf("qi"); break;
+            case '8' : printf("ba"); break;
+            case '9' : printf("jiu"); break;
+            default : return 1;
+        }*/
+        f = 0;
     }
 
     return 0;
