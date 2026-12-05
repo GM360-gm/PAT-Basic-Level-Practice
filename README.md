@@ -3,7 +3,6 @@
 浙江大学 PAT 乙级刷题记录，全部用 **C** 实现，每题附思路、复杂度与易错点。
 
 ![language](https://img.shields.io/badge/language-C-blue)
-![progress](https://img.shields.io/badge/%E5%B7%B2%E9%80%9A%E8%BF%87-1%20%2F%2095-brightgreen)
 
 ## 进度
 
