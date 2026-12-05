@@ -37,6 +37,7 @@ int main(void)
         }*/
         f = 0;
     }
+    printf("\n");
 
     return 0;
 }
